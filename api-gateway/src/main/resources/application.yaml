@@ -1,0 +1,13 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: test-route
+          uri: https://httpbin.org
+          predicates:
+            - Path=/api/v1/test/**
+          filters:
+            - name: StripPrefix
+              args:
+                parts: 3
+            - name: CustomResponseFilter
